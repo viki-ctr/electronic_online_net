@@ -1,5 +1,5 @@
-from django.db import models
 from django.core.validators import EmailValidator
+from django.db import models
 
 
 class Contact(models.Model):
@@ -24,16 +24,16 @@ class Product(models.Model):
 
 class NetworkNode(models.Model):
     NODE_TYPES = [
-        ('factory', 'Завод'),
-        ('retail', 'Розничная сеть'),
-        ('entrepreneur', 'Индивидуальный предприниматель'),
+        ("factory", "Завод"),
+        ("retail", "Розничная сеть"),
+        ("entrepreneur", "Индивидуальный предприниматель"),
     ]
 
     name = models.CharField(max_length=100)
     node_type = models.CharField(max_length=20, choices=NODE_TYPES)
     contact = models.OneToOneField(Contact, on_delete=models.CASCADE)
     products = models.ManyToManyField(Product)
-    supplier = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True)
+    supplier = models.ForeignKey("self", on_delete=models.SET_NULL, null=True, blank=True)
     debt = models.DecimalField(max_digits=15, decimal_places=2, default=0.00)
     created_at = models.DateTimeField(auto_now_add=True)
     level = models.IntegerField(default=0)

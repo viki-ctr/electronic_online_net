@@ -1,23 +1,18 @@
-from rest_framework import viewsets, permissions, filters
-from django_filters.rest_framework import DjangoFilterBackend
-from django.shortcuts import render
 from django.views.generic import TemplateView
-from .models import NetworkNode, Contact, Product
-from .serializers import (
-    NetworkNodeSerializer,
-    NetworkNodeCreateSerializer,
-    ContactSerializer,
-    ProductSerializer
-)
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters, permissions, viewsets
+
 from .filters import NetworkNodeFilter
+from .models import Contact, NetworkNode, Product
+from .serializers import ContactSerializer, NetworkNodeCreateSerializer, NetworkNodeSerializer, ProductSerializer
 
 
 class HomeView(TemplateView):
-    template_name = 'api_home.html'
+    template_name = "api_home.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['title'] = 'Электронная торговая сеть - API'
+        context["title"] = "Электронная торговая сеть - API"
         return context
 
 
@@ -30,14 +25,14 @@ class NetworkNodeViewSet(viewsets.ModelViewSet):
     permission_classes = [IsActiveUser]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_class = NetworkNodeFilter
-    search_fields = ['contact__country']
+    search_fields = ["contact__country"]
     queryset = NetworkNode.objects.all()
 
     def get_queryset(self):
-        return NetworkNode.objects.select_related('contact', 'supplier').prefetch_related('products')
+        return NetworkNode.objects.select_related("contact", "supplier").prefetch_related("products")
 
     def get_serializer_class(self):
-        if self.action in ['create', 'update', 'partial_update']:
+        if self.action in ["create", "update", "partial_update"]:
             return NetworkNodeCreateSerializer
         return NetworkNodeSerializer
 
