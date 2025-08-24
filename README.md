@@ -63,9 +63,9 @@ python manage.py runserver
 
 Основные endpoints:
 
-GET 	/api/network-nodes/	 Список всех узлов сети
-GET	      /api/contacts/	 Список контактов
-GET	     /api/products/	     Список продуктов
+* GET 	/api/network-nodes/	 Список всех узлов сети
+* GET	      /api/contacts/	 Список контактов
+* GET	     /api/products/	     Список продуктов
 
 ## Модели данных
 
