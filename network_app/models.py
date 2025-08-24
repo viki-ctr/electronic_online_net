@@ -9,6 +9,9 @@ class Contact(models.Model):
     street = models.CharField(max_length=100)
     house_number = models.CharField(max_length=10)
 
+    class Meta:
+        ordering = ["-id"]
+
     def __str__(self):
         return f"{self.country}, {self.city}, {self.street} {self.house_number}"
 
@@ -17,6 +20,9 @@ class Product(models.Model):
     name = models.CharField(max_length=100)
     model = models.CharField(max_length=100)
     release_date = models.DateField()
+
+    class Meta:
+        ordering = ["-id"]
 
     def __str__(self):
         return f"{self.name} {self.model}"
@@ -37,6 +43,9 @@ class NetworkNode(models.Model):
     debt = models.DecimalField(max_digits=15, decimal_places=2, default=0.00)
     created_at = models.DateTimeField(auto_now_add=True)
     level = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ["-created_at"]
 
     def save(self, *args, **kwargs):
         if self.supplier:

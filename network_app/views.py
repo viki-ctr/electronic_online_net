@@ -1,10 +1,12 @@
+from django.contrib.auth.models import User
 from django.views.generic import TemplateView
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import filters, permissions, viewsets
+from rest_framework import filters, generics, permissions, viewsets
 
 from .filters import NetworkNodeFilter
 from .models import Contact, NetworkNode, Product
-from .serializers import ContactSerializer, NetworkNodeCreateSerializer, NetworkNodeSerializer, ProductSerializer
+from .serializers import (ContactSerializer, NetworkNodeCreateSerializer, NetworkNodeSerializer, ProductSerializer,
+                          UserSerializer)
 
 
 class HomeView(TemplateView):
@@ -26,7 +28,7 @@ class NetworkNodeViewSet(viewsets.ModelViewSet):
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_class = NetworkNodeFilter
     search_fields = ["contact__country"]
-    queryset = NetworkNode.objects.all()
+    queryset = NetworkNode.objects.all().order_by("-created_at")
 
     def get_queryset(self):
         return NetworkNode.objects.select_related("contact", "supplier").prefetch_related("products")
@@ -47,3 +49,22 @@ class ProductViewSet(viewsets.ModelViewSet):
     permission_classes = [IsActiveUser]
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+
+
+class RegisterView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.AllowAny]
+
+    def perform_create(self, serializer):
+        user = serializer.save()
+        user.set_password(self.request.data.get("password"))
+        user.save()
+
+
+class UserProfileView(generics.RetrieveAPIView):
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user

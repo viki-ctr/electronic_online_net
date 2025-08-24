@@ -101,6 +101,17 @@
             font-size: 0.9rem;
         }
 
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
         .auth-note {
             text-align: center;
             color: white;
@@ -154,6 +165,30 @@
 
         <div class="card-grid">
             <div class="card">
+                <h3>🔐 Аутентификация</h3>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="url">/api/token/</span>
+                    <div class="description">Получить JWT токен</div>
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="url">/api/token/refresh/</span>
+                    <div class="description">Обновить access токен</div>
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="url">/api/token/verify/</span>
+                    <div class="description">Проверить валидность токена</div>
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="url">/api/register/</span>
+                    <div class="description">Зарегистрировать нового пользователя</div>
+                </div>
+            </div>
+
+            <div class="card">
                 <h3>📦 Узлы сети</h3>
                 <div class="endpoint">
                     <span class="method get">GET</span>
@@ -202,12 +237,16 @@
         </div>
 
         <div class="auth-note">
-            <h3>🔐 Аутентификация</h3>
-            <p>Для доступа к API требуется аутентификация. Только активные сотрудники имеют доступ.</p>
+            <h3>🚀 Как использовать API</h3>
+            <div class="code-block">
+            </div>
+
             <p>
                 <a href="/admin/" class="btn btn-admin">Админ панель</a>
                 <a href="/api/network-nodes/" class="btn">API Endpoints</a>
             </p>
+
+            <p><small>⚠️ Только активные пользователи имеют доступ к API</small></p>
         </div>
     </div>
 </body>
